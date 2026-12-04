@@ -1,0 +1,45 @@
+name: Code Style
+
+on:
+  push:
+    branches: [ main, master ]
+    paths-ignore:
+      - 'pretix_sequential_ids/locale/**'
+      - 'pretix_sequential_ids/static/**'
+  pull_request:
+    branches: [ main, master ]
+    paths-ignore:
+      - 'pretix_sequential_ids/locale/**'
+      - 'pretix_sequential_ids/static/**'
+
+jobs:
+  lint:
+    name: black, isort, flake8
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: astral-sh/setup-uv@v6
+        with:
+          python-version: "3.11"
+      - name: Install dependencies
+        run: make dev
+      - name: Lint
+        run: make lint
+  packaging:
+    name: packaging
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+      - name: Install system dependencies
+        run: sudo apt update && sudo apt install -y gettext
+      - name: Install build tools
+        run: pip install twine check-manifest pretix-plugin-build setuptools build
+      - name: Run check-manifest
+        run: check-manifest .
+      - name: Build package
+        run: python -m build
+      - name: Check package
+        run: twine check dist/*

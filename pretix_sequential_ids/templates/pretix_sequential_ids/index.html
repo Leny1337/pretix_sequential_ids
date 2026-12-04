@@ -1,0 +1,172 @@
+{% extends "pretixcontrol/event/settings_base.html" %}
+{% load i18n %}
+{% block title %}{% trans "Sequential numbers" %}{% endblock %}
+{% block inside %}
+    <h1>{% trans "Sequential numbers" %}</h1>
+    <p>
+        {% blocktrans trimmed %}
+            Give every ticket a consecutive, human-readable number such as <code>A-001</code>, <code>2026/0042</code>
+            or <code>VIP-7</code> – e.g. start numbers, car or table numbers, or membership numbers. The number is
+            stored as the answer to a hidden question, so it appears in the order details, exports and the check-in
+            app, and can be printed on tickets and badges and used in emails.
+        {% endblocktrans %}
+    </p>
+
+    {% if rules %}
+        {% for rule in rules %}
+            {% if rule.duplicates %}
+                <div class="alert alert-danger">
+                    <p>
+                        <span class="fa fa-warning"></span>
+                        {% blocktrans trimmed with name=rule.name count num=rule.duplicates|length %}
+                            Rule <strong>{{ name }}</strong>: {{ num }} number has been assigned to more than one ticket.
+                        {% plural %}
+                            Rule <strong>{{ name }}</strong>: {{ num }} numbers have been assigned to more than one ticket.
+                        {% endblocktrans %}
+                        {% trans "This can only happen when numbers are edited by hand. Please correct the answers in the order details." %}
+                    </p>
+                    <ul>
+                        {% for number, positions in rule.duplicates %}
+                            <li>
+                                <code>{{ number }}</code>:
+                                {% for p in positions %}
+                                    <a href="{% url "control:event.order" event=request.event.slug organizer=request.organizer.slug code=p.order.code %}">{{ p.order.code }}</a>&nbsp;#{{ p.positionid }}{% if not forloop.last %}, {% endif %}
+                                {% endfor %}
+                            </li>
+                        {% endfor %}
+                    </ul>
+                </div>
+            {% endif %}
+        {% endfor %}
+        <div class="table-responsive">
+            <table class="table table-hover">
+                <thead>
+                <tr>
+                    <th>{% trans "Name" %}</th>
+                    <th>{% trans "Format" %}</th>
+                    <th>{% trans "Assigned" %}</th>
+                    <th>{% trans "Products" %}</th>
+                    <th>{% trans "Question" %}</th>
+                    <th class="text-right">{% trans "Numbers assigned" %}</th>
+                    <th></th>
+                </tr>
+                </thead>
+                <tbody>
+                {% for rule in rules %}
+                    <tr{% if not rule.active %} class="text-muted"{% endif %}>
+                        <td>
+                            <strong><a href="{% url "plugins:pretix_sequential_ids:edit" organizer=request.organizer.slug event=request.event.slug rule=rule.pk %}">{{ rule.name }}</a></strong>
+                            {% if not rule.active %}<span class="label label-default">{% trans "inactive" %}</span>{% endif %}
+                        </td>
+                        <td>
+                            {% if rule.next_value %}
+                                <span class="text-muted">{% trans "next:" %}</span> <code>{{ rule.next_value }}</code>
+                            {% else %}
+                                <code>{{ rule.prefix }}{% if rule.zero_pad %}{% trans "N…" %}{% else %}N{% endif %}{{ rule.suffix }}</code>
+                                <br><small class="text-muted">{% trans "separate counter for every date" %}</small>
+                            {% endif %}
+                        </td>
+                        <td>{{ rule.get_trigger_display }}</td>
+                        <td>
+                            {% for i in rule.products %}{{ i }}{% if not forloop.last %}, {% endif %}{% empty %}
+                                <span class="text-danger">{% trans "No products – no numbers will be assigned." %}</span>
+                            {% endfor %}
+                            {% if rule.all_products %}<br><small class="text-muted">{% trans "all products with the question" %}</small>{% endif %}
+                        </td>
+                        <td>
+                            {{ rule.question.question }} <code>{{ rule.question.identifier }}</code>
+                            {% if rule.question_visible %}
+                                <br><span class="text-warning"><span class="fa fa-warning"></span>
+                                {% trans "visible to customers" %}</span>
+                            {% endif %}
+                        </td>
+                        <td class="text-right">{{ rule.assigned_count }}</td>
+                        <td class="text-right flip">
+                            <a href="{% url "plugins:pretix_sequential_ids:edit" organizer=request.organizer.slug event=request.event.slug rule=rule.pk %}"
+                               class="btn btn-default btn-sm" title="{% trans "Edit" %}" data-toggle="tooltip">
+                                <span class="fa fa-edit"></span>
+                            </a>
+                            <a href="{% url "plugins:pretix_sequential_ids:delete" organizer=request.organizer.slug event=request.event.slug rule=rule.pk %}"
+                               class="btn btn-danger btn-sm" title="{% trans "Delete" %}" data-toggle="tooltip">
+                                <span class="fa fa-trash"></span>
+                            </a>
+                        </td>
+                    </tr>
+                {% endfor %}
+                </tbody>
+            </table>
+        </div>
+        <p>
+            <a href="{% url "plugins:pretix_sequential_ids:add" organizer=request.organizer.slug event=request.event.slug %}"
+               class="btn btn-primary">
+                <span class="fa fa-plus"></span> {% trans "Add a numbering rule" %}
+            </a>
+        </p>
+
+        <div class="row">
+            <div class="col-md-6">
+                <div class="panel panel-default">
+                    <div class="panel-heading">
+                        <h3 class="panel-title">{% trans "Existing tickets" %}</h3>
+                    </div>
+                    <div class="panel-body">
+                        <p>
+                            {% blocktrans trimmed %}
+                                Numbers are assigned automatically from now on. Tickets that were already paid, placed or
+                                checked in before a rule was created can be numbered here – in chronological order. Tickets
+                                that already have a number are never changed.
+                            {% endblocktrans %}
+                        </p>
+                        <form action="{% url "plugins:pretix_sequential_ids:backfill" organizer=request.organizer.slug event=request.event.slug %}"
+                              method="post" data-asynctask>
+                            {% csrf_token %}
+                            <button type="submit" class="btn btn-default">
+                                <span class="fa fa-list-ol"></span> {% trans "Number existing tickets now" %}
+                            </button>
+                        </form>
+                    </div>
+                </div>
+            </div>
+            <div class="col-md-6">
+                <div class="panel panel-default">
+                    <div class="panel-heading">
+                        <h3 class="panel-title">{% trans "Using the numbers" %}</h3>
+                    </div>
+                    <div class="panel-body">
+                        <ul>
+                            <li>{% blocktrans trimmed %}
+                                <strong>Emails:</strong> use <code>{sequential_numbers}</code> (all numbers of the order) or
+                                <code>{sequential_number}</code> (in emails to a single attendee).
+                            {% endblocktrans %}</li>
+                            <li>{% blocktrans trimmed %}
+                                <strong>Tickets and badges:</strong> in the PDF layout editor, add a text field with the
+                                content “Sequential number”.
+                            {% endblocktrans %}</li>
+                            <li>{% blocktrans trimmed %}
+                                <strong>Corrections:</strong> edit the answer in the order details. The next number always
+                                continues after the highest existing one.
+                            {% endblocktrans %}</li>
+                            <li>{% blocktrans trimmed %}
+                                <strong>Several numbers per ticket</strong> (e.g. a car number and an attendee number): create one
+                                rule per number, each with its own question. Add-on products are separate tickets and get
+                                their own number.
+                            {% endblocktrans %}</li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+        </div>
+    {% else %}
+        <div class="empty-collection">
+            <p>
+                {% blocktrans trimmed %}
+                    You haven't created any numbering rules yet.
+                {% endblocktrans %}
+            </p>
+            <a href="{% url "plugins:pretix_sequential_ids:add" organizer=request.organizer.slug event=request.event.slug %}"
+               class="btn btn-primary btn-lg">
+                <span class="fa fa-plus"></span> {% trans "Add a numbering rule" %}
+            </a>
+        </div>
+    {% endif %}
+{% endblock %}

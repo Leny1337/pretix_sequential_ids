@@ -1,0 +1,63 @@
+[project]
+name = "pretix-sequential-ids"
+dynamic = ["version"]
+description = "Consecutive, human-readable ticket numbers (e.g. A-001, 2026/0042) for pretix."
+readme = "README.md"
+requires-python = ">=3.11"
+license = "Apache-2.0"
+license-files = ["LICENSE"]
+authors = [
+    { name = "Leny1337" },
+]
+maintainers = [
+    { name = "Leny1337" },
+]
+keywords = ["pretix"]
+dependencies = []
+
+[project.urls]
+Homepage = "https://github.com/Leny1337/pretix_sequential_ids"
+Repository = "https://github.com/Leny1337/pretix_sequential_ids"
+Issues = "https://github.com/Leny1337/pretix_sequential_ids/issues"
+
+[project.entry-points."pretix.plugin"]
+pretix_sequential_ids = "pretix_sequential_ids:PretixPluginMeta"
+
+[project.entry-points."distutils.commands"]
+build = "pretix_plugin_build.build:CustomBuild"
+
+[build-system]
+requires = ["setuptools>=77", "pretix-plugin-build"]
+build-backend = "setuptools.build_meta"
+
+[tool.setuptools]
+include-package-data = true
+
+[tool.setuptools.dynamic]
+version = { attr = "pretix_sequential_ids.__version__" }
+
+[tool.setuptools.packages.find]
+include = ["pretix_sequential_ids*"]
+namespaces = true
+
+[tool.setuptools.package-data]
+pretix_sequential_ids = ["templates/**/*", "static/**/*", "locale/**/*"]
+
+[dependency-groups]
+dev = [
+    "pretix",
+    "pytest",
+    "pytest-django",
+    "black",
+    "isort",
+    "flake8",
+    "check-manifest",
+    "build",
+]
+
+[tool.black]
+extend-exclude = "migrations|\\.venv"
+
+[tool.pytest.ini_options]
+DJANGO_SETTINGS_MODULE = "pretix.testutils.settings"
+testpaths = ["tests"]

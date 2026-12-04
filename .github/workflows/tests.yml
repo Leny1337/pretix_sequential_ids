@@ -1,0 +1,55 @@
+name: Tests
+
+on:
+  push:
+    branches: [ main, master ]
+    paths-ignore:
+      - 'pretix_sequential_ids/locale/**'
+  pull_request:
+    branches: [ main, master ]
+    paths-ignore:
+      - 'pretix_sequential_ids/locale/**'
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    name: Tests
+    steps:
+      - uses: actions/checkout@v4
+      - uses: astral-sh/setup-uv@v6
+        with:
+          python-version: "3.11"
+      - name: Install system dependencies
+        run: sudo apt update && sudo apt install -y gettext
+      - name: Install dependencies
+        run: make dev
+      - name: Run tests
+        run: make test
+
+  test-postgres:
+    runs-on: ubuntu-latest
+    name: Tests (PostgreSQL)
+    services:
+      postgres:
+        image: postgres:16
+        env:
+          POSTGRES_USER: pretix
+          POSTGRES_PASSWORD: pretix
+          POSTGRES_DB: pretix
+        ports:
+          - 5432:5432
+        options: >-
+          --health-cmd pg_isready --health-interval 5s --health-timeout 5s --health-retries 10
+    env:
+      PRETIX_CONFIG_FILE: tests/ci_postgres.cfg
+    steps:
+      - uses: actions/checkout@v4
+      - uses: astral-sh/setup-uv@v6
+        with:
+          python-version: "3.11"
+      - name: Install system dependencies
+        run: sudo apt update && sudo apt install -y gettext
+      - name: Install dependencies
+        run: make dev
+      - name: Run tests
+        run: make test

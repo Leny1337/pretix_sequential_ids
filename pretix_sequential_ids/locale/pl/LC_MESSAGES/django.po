@@ -1,0 +1,551 @@
+#
+msgid ""
+msgstr ""
+"Project-Id-Version: pretix-sequential-ids\n"
+"Report-Msgid-Bugs-To: \n"
+"POT-Creation-Date: 2026-12-02 15:20+0000\n"
+"PO-Revision-Date: 2026-12-02 12:00+0100\n"
+"Last-Translator: Leny1337\n"
+"Language-Team: Polish\n"
+"Language: pl\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Plural-Forms: nplurals=3; plural=(n==1 ? 0 : (n%10>=2 && n%10<=4) && (n%100<12 || n%100>14) ? 1 : 2);\n"
+
+#: apps.py signals.py templates/pretix_sequential_ids/index.html
+msgid "Sequential numbers"
+msgstr "Numeracja biletów"
+
+#: apps.py
+msgid "Give every ticket a consecutive number with a custom format (e.g. A-001, 2026/0042) when an order is placed or paid or a ticket is checked in – for start numbers, car or table numbers, membership numbers and more."
+msgstr "Nadaj każdemu biletowi kolejny numer we własnym formacie (np. A-001, 2026/0042) po złożeniu lub opłaceniu zamówienia albo przy wejściu na wydarzenie – numery startowe, numery aut lub stolików, numery członkowskie i wiele więcej."
+
+#: apps.py
+msgid "Settings"
+msgstr "Ustawienia"
+
+#: exporters.py
+msgid "Sequential numbers (e.g. for a raffle)"
+msgstr "Numeracja biletów (np. do losowania)"
+
+#: exporters.py
+msgctxt "export_category"
+msgid "Check-in"
+msgstr "Check-in"
+
+#: exporters.py
+msgid "Download a spreadsheet with one line per assigned sequential number, including the attendee, the main ticket of add-ons and the check-in status. Filter it to people who have been scanned in to get a list for a raffle."
+msgstr "Pobierz arkusz z jednym wierszem na każdy nadany numer – z uczestnikiem, biletem głównym (dla dodatków) i statusem wejścia. Ogranicz go do osób, które się zeskanowały, aby otrzymać listę do losowania."
+
+#: exporters.py
+msgid "Numbering rules"
+msgstr "Reguły numeracji"
+
+#: exporters.py
+msgid "Leave empty to export all rules."
+msgstr "Zostaw puste, aby wyeksportować wszystkie reguły."
+
+#: exporters.py
+msgid "Check-in status"
+msgstr "Status wejścia"
+
+#: exporters.py
+msgid "All tickets with a number"
+msgstr "Wszystkie bilety z numerem"
+
+#: exporters.py
+msgid "Scanned in at least once"
+msgstr "Zeskanowani co najmniej raz"
+
+#: exporters.py
+msgid "Currently present (not scanned out)"
+msgstr "Obecni teraz (bez skanu wyjścia)"
+
+#: exporters.py views.py
+msgid "Check-in list"
+msgstr "Lista check-in"
+
+#: exporters.py
+msgid "Any check-in list"
+msgstr "Dowolna lista check-in"
+
+#: exporters.py
+msgid "Rule"
+msgstr "Reguła"
+
+#: exporters.py
+msgid "Number"
+msgstr "Numer"
+
+#: exporters.py models.py templates/pretix_sequential_ids/index.html templates/pretix_sequential_ids/presence.html
+msgid "Name"
+msgstr "Nazwa"
+
+#: exporters.py
+msgid "Email"
+msgstr "E-mail"
+
+#: exporters.py
+msgid "Product"
+msgstr "Produkt"
+
+#: exporters.py
+msgid "Order code"
+msgstr "Kod zamówienia"
+
+#: exporters.py
+msgid "Position ID"
+msgstr "Nr pozycji"
+
+#: exporters.py
+msgid "Main ticket"
+msgstr "Bilet główny"
+
+#: exporters.py
+msgid "Numbers of the main ticket"
+msgstr "Numery biletu głównego"
+
+#: exporters.py
+msgid "First entry"
+msgstr "Pierwsze wejście"
+
+#: forms.py templates/pretix_sequential_ids/index.html
+msgid "visible to customers"
+msgstr "widoczne dla klientów"
+
+#: forms.py models.py
+msgid "Question that stores the number"
+msgstr "Pytanie, w którym zapisywany jest numer"
+
+#: forms.py
+msgid "The number is saved as the answer to this question, so it is shown in the order details, exports, the check-in app and can be printed on tickets and badges. Only questions of type “Text” or “Number” are listed."
+msgstr "Numer zapisywany jest jako odpowiedź na to pytanie, dzięki czemu widać go w szczegółach zamówienia, eksportach i aplikacji do check-inu, a także można go wydrukować na biletach i identyfikatorach. Na liście są tylko pytania typu „Tekst” lub „Liczba”."
+
+#: forms.py
+msgid "– Create a new hidden question automatically –"
+msgstr "– Utwórz automatycznie nowe, ukryte pytanie –"
+
+#: forms.py
+msgid "If unchecked, numbers are only assigned to tickets of the products selected below. A newly created question is assigned to all admission products (or the selected ones). Add-on products are separate tickets and get their own number if they are included."
+msgstr "Jeśli odznaczone, numery otrzymają tylko bilety produktów wybranych poniżej. Nowo utworzone pytanie zostanie przypisane do wszystkich produktów będących biletem wstępu (lub do wybranych). Dodatki (add-ony) są osobnymi biletami i dostają własny numer, jeśli są uwzględnione."
+
+#: forms.py
+#, python-brace-format
+msgid "Text before the number. You can use {year}, {yy} and {month} (date of assignment) – e.g. a suffix of “/{year}” starts a new counter every year."
+msgstr "Tekst przed numerem. Możesz użyć {year}, {yy} i {month} (data nadania numeru) – np. sufiks „/{year}” zaczyna numerację od nowa w każdym roku."
+
+#: forms.py
+msgid "Used for the first ticket. Afterwards the plugin continues after the highest existing number in the same format, so numbers you correct by hand are taken into account."
+msgstr "Numer pierwszego biletu. Kolejne numery są liczone od najwyższego istniejącego numeru w tym samym formacie, więc ręczne poprawki są uwzględniane."
+
+#: models.py
+msgid "When the order is paid (or confirmed free of charge)"
+msgstr "Po opłaceniu zamówienia (lub potwierdzeniu bezpłatnego)"
+
+#: models.py
+msgid "When the order is placed (also unpaid orders)"
+msgstr "Po złożeniu zamówienia (również nieopłaconego)"
+
+#: models.py
+msgid "At the first successful entry scan"
+msgstr "Przy pierwszym udanym wejściu (check-in)"
+
+#: models.py
+msgid "Active"
+msgstr "Aktywna"
+
+#: models.py
+msgid "All products the question is assigned to"
+msgstr "Wszystkie produkty, do których przypisane jest pytanie"
+
+#: models.py
+msgid "Limit to products"
+msgstr "Tylko wybrane produkty"
+
+#: models.py
+msgid "Prefix"
+msgstr "Prefiks"
+
+#: models.py
+msgid "Suffix"
+msgstr "Sufiks"
+
+#: models.py
+msgid "First number"
+msgstr "Pierwszy numer"
+
+#: models.py
+msgid "Minimum number of digits"
+msgstr "Minimalna liczba cyfr"
+
+#: models.py
+msgid "Numbers are padded with leading zeros, e.g. 3 turns 7 into 007. 0 disables padding."
+msgstr "Numery są uzupełniane zerami z przodu, np. przy 3 z 7 robi się 007. 0 wyłącza uzupełnianie."
+
+#: models.py
+msgid "Assign the number"
+msgstr "Nadaj numer"
+
+#: models.py
+msgid "Separate counter for every date"
+msgstr "Osobna numeracja dla każdego terminu"
+
+#: models.py
+msgid "Only relevant for event series: every date starts counting at the first number again."
+msgstr "Dotyczy tylko cyklu wydarzeń: każdy termin zaczyna numerację od pierwszego numeru."
+
+#: presence.py
+msgid "not scanned"
+msgstr "nie zeskanowano"
+
+#: presence.py
+msgid "present"
+msgstr "obecny"
+
+#: presence.py
+msgid "left"
+msgstr "wyszedł"
+
+#: presence.py
+msgid "complete"
+msgstr "komplet"
+
+#: presence.py
+msgid "incomplete"
+msgstr "niekompletna"
+
+#: presence.py
+msgid "not arrived"
+msgstr "nie dotarli"
+
+#: signals.py
+#, python-brace-format
+msgid "Number {value} has been assigned to position #{positionid} (rule “{rule_name}”)."
+msgstr "Nadano numer {value} pozycji #{positionid} (reguła „{rule_name}”)."
+
+#: signals.py
+msgid "A sequential number rule has been added."
+msgstr "Dodano regułę numeracji."
+
+#: signals.py
+msgid "A sequential number rule has been changed."
+msgstr "Zmieniono regułę numeracji."
+
+#: signals.py
+msgid "A sequential number rule has been deleted."
+msgstr "Usunięto regułę numeracji."
+
+#: signals.py templates/pretix_sequential_ids/presence.html
+msgid "Group presence"
+msgstr "Obecność grup"
+
+#: signals.py
+msgid "Sequential number"
+msgstr "Numer kolejny"
+
+#: templates/pretix_sequential_ids/delete.html
+msgid "Delete numbering rule"
+msgstr "Usuń regułę numeracji"
+
+#: templates/pretix_sequential_ids/delete.html
+#, python-format
+msgid "Are you sure you want to delete the rule <strong>%(name)s</strong>?"
+msgstr "Czy na pewno chcesz usunąć regułę <strong>%(name)s</strong>?"
+
+#: templates/pretix_sequential_ids/delete.html
+#, python-format
+msgid "Numbers that have already been assigned are kept as answers to the question <strong>%(question)s</strong>. No new numbers will be assigned."
+msgstr "Nadane już numery pozostaną jako odpowiedzi na pytanie <strong>%(question)s</strong>. Nowe numery nie będą nadawane."
+
+#: templates/pretix_sequential_ids/delete.html templates/pretix_sequential_ids/edit.html
+msgid "Cancel"
+msgstr "Anuluj"
+
+#: templates/pretix_sequential_ids/delete.html templates/pretix_sequential_ids/index.html
+msgid "Delete"
+msgstr "Usuń"
+
+#: templates/pretix_sequential_ids/edit.html views.py
+msgid "Numbering rule"
+msgstr "Reguła numeracji"
+
+#: templates/pretix_sequential_ids/edit.html
+#, python-format
+msgid "Numbering rule: %(name)s"
+msgstr "Reguła numeracji: %(name)s"
+
+#: templates/pretix_sequential_ids/edit.html templates/pretix_sequential_ids/index.html
+msgid "Add a numbering rule"
+msgstr "Dodaj regułę numeracji"
+
+#: templates/pretix_sequential_ids/edit.html
+msgid "General"
+msgstr "Ogólne"
+
+#: templates/pretix_sequential_ids/edit.html
+msgid "Number format"
+msgstr "Format numeru"
+
+#: templates/pretix_sequential_ids/edit.html
+msgid "Preview"
+msgstr "Podgląd"
+
+#: templates/pretix_sequential_ids/edit.html
+msgid "Tickets and storage"
+msgstr "Bilety i zapis numeru"
+
+#: templates/pretix_sequential_ids/edit.html
+msgid "Save"
+msgstr "Zapisz"
+
+#: templates/pretix_sequential_ids/index.html
+msgid "Give every ticket a consecutive, human-readable number such as <code>A-001</code>, <code>2026/0042</code> or <code>VIP-7</code> – e.g. start numbers, car or table numbers, or membership numbers. The number is stored as the answer to a hidden question, so it appears in the order details, exports and the check-in app, and can be printed on tickets and badges and used in emails."
+msgstr "Nadaj każdemu biletowi kolejny, czytelny numer, np. <code>A-001</code>, <code>2026/0042</code> lub <code>VIP-7</code> – numer startowy, numer auta lub stolika albo numer członkowski. Numer zapisywany jest jako odpowiedź na ukryte pytanie, więc widać go w szczegółach zamówienia, eksportach i aplikacji do check-inu, a także można go drukować na biletach i identyfikatorach oraz używać w e-mailach."
+
+#: templates/pretix_sequential_ids/index.html
+#, python-format
+msgid "Rule <strong>%(name)s</strong>: %(num)s number has been assigned to more than one ticket."
+msgid_plural "Rule <strong>%(name)s</strong>: %(num)s numbers have been assigned to more than one ticket."
+msgstr[0] "Reguła <strong>%(name)s</strong>: %(num)s numer został nadany więcej niż jednemu biletowi."
+msgstr[1] "Reguła <strong>%(name)s</strong>: %(num)s numery zostały nadane więcej niż jednemu biletowi."
+msgstr[2] "Reguła <strong>%(name)s</strong>: %(num)s numerów zostało nadanych więcej niż jednemu biletowi."
+
+#: templates/pretix_sequential_ids/index.html
+msgid "This can only happen when numbers are edited by hand. Please correct the answers in the order details."
+msgstr "Może się to zdarzyć tylko przy ręcznej edycji numerów. Popraw odpowiedzi w szczegółach zamówienia."
+
+#: templates/pretix_sequential_ids/index.html
+msgid "Format"
+msgstr "Format"
+
+#: templates/pretix_sequential_ids/index.html
+msgid "Assigned"
+msgstr "Nadawany"
+
+#: templates/pretix_sequential_ids/index.html
+msgid "Products"
+msgstr "Produkty"
+
+#: templates/pretix_sequential_ids/index.html
+msgid "Question"
+msgstr "Pytanie"
+
+#: templates/pretix_sequential_ids/index.html
+msgid "Numbers assigned"
+msgstr "Nadane numery"
+
+#: templates/pretix_sequential_ids/index.html
+msgid "inactive"
+msgstr "nieaktywna"
+
+#: templates/pretix_sequential_ids/index.html
+msgid "next:"
+msgstr "następny:"
+
+#: templates/pretix_sequential_ids/index.html
+msgid "N…"
+msgstr "N…"
+
+#: templates/pretix_sequential_ids/index.html
+msgid "separate counter for every date"
+msgstr "osobna numeracja dla każdego terminu"
+
+#: templates/pretix_sequential_ids/index.html
+msgid "No products – no numbers will be assigned."
+msgstr "Brak produktów – numery nie będą nadawane."
+
+#: templates/pretix_sequential_ids/index.html
+msgid "all products with the question"
+msgstr "wszystkie produkty z tym pytaniem"
+
+#: templates/pretix_sequential_ids/index.html
+msgid "Edit"
+msgstr "Edytuj"
+
+#: templates/pretix_sequential_ids/index.html
+msgid "Existing tickets"
+msgstr "Istniejące bilety"
+
+#: templates/pretix_sequential_ids/index.html
+msgid "Numbers are assigned automatically from now on. Tickets that were already paid, placed or checked in before a rule was created can be numbered here – in chronological order. Tickets that already have a number are never changed."
+msgstr "Od teraz numery nadawane są automatycznie. Bilety opłacone, zamówione lub zeskanowane przed utworzeniem reguły możesz ponumerować tutaj – w kolejności chronologicznej. Bilety, które mają już numer, nigdy nie są zmieniane."
+
+#: templates/pretix_sequential_ids/index.html
+msgid "Number existing tickets now"
+msgstr "Ponumeruj istniejące bilety"
+
+#: templates/pretix_sequential_ids/index.html
+msgid "Using the numbers"
+msgstr "Wykorzystanie numerów"
+
+#: templates/pretix_sequential_ids/index.html
+#, python-brace-format
+msgid "<strong>Emails:</strong> use <code>{sequential_numbers}</code> (all numbers of the order) or <code>{sequential_number}</code> (in emails to a single attendee)."
+msgstr "<strong>E-maile:</strong> użyj <code>{sequential_numbers}</code> (wszystkie numery z zamówienia) lub <code>{sequential_number}</code> (w e-mailach do pojedynczego uczestnika)."
+
+#: templates/pretix_sequential_ids/index.html
+msgid "<strong>Tickets and badges:</strong> in the PDF layout editor, add a text field with the content “Sequential number”."
+msgstr "<strong>Bilety i identyfikatory:</strong> w edytorze układu PDF dodaj pole tekstowe z zawartością „Numer kolejny”."
+
+#: templates/pretix_sequential_ids/index.html
+msgid "<strong>Corrections:</strong> edit the answer in the order details. The next number always continues after the highest existing one."
+msgstr "<strong>Poprawki:</strong> edytuj odpowiedź w szczegółach zamówienia. Kolejny numer zawsze jest liczony od najwyższego istniejącego."
+
+#: templates/pretix_sequential_ids/index.html
+msgid "<strong>Several numbers per ticket</strong> (e.g. a car number and an attendee number): create one rule per number, each with its own question. Add-on products are separate tickets and get their own number."
+msgstr "<strong>Kilka numerów na bilet</strong> (np. numer auta i numer uczestnika): utwórz osobną regułę dla każdego numeru, każdą z własnym pytaniem. Dodatki (add-ony) są osobnymi biletami i dostają własny numer."
+
+#: templates/pretix_sequential_ids/index.html
+msgid "You haven't created any numbering rules yet."
+msgstr "Nie utworzono jeszcze żadnej reguły numeracji."
+
+#: templates/pretix_sequential_ids/presence.html
+msgid "Export numbers for a raffle"
+msgstr "Eksportuj numery do losowania"
+
+#: templates/pretix_sequential_ids/presence.html
+msgid "Every main ticket together with its add-ons (e.g. a car with its driver and passengers) and the check-in status of every person. Use “Incomplete” to find groups in which someone has been scanned in while somebody else has not been scanned yet."
+msgstr "Każdy bilet główny razem z dodatkami (np. auto z kierowcą i pasażerami) oraz status wejścia każdej osoby. Filtr „Niekompletne” pokazuje grupy, w których ktoś już wszedł, a ktoś inny jeszcze się nie zeskanował."
+
+#: templates/pretix_sequential_ids/presence.html
+msgid "This event has no check-in lists yet."
+msgstr "To wydarzenie nie ma jeszcze list check-in."
+
+#: templates/pretix_sequential_ids/presence.html
+msgid "Filter"
+msgstr "Filtruj"
+
+#: templates/pretix_sequential_ids/presence.html
+msgid "Order"
+msgstr "Zamówienie"
+
+#: templates/pretix_sequential_ids/presence.html
+msgid "Ticket"
+msgstr "Bilet"
+
+#: templates/pretix_sequential_ids/presence.html
+msgid "Numbers"
+msgstr "Numery"
+
+#: templates/pretix_sequential_ids/presence.html
+msgid "Check-in"
+msgstr "Check-in"
+
+#: templates/pretix_sequential_ids/presence.html
+msgid "Group"
+msgstr "Grupa"
+
+#: templates/pretix_sequential_ids/presence.html
+msgid "No groups match your filter."
+msgstr "Żadna grupa nie pasuje do filtra."
+
+#: validation.py
+#, python-brace-format
+msgid "Unknown placeholder(s): {names}. Available: {available}."
+msgstr "Nieznane zmienne: {names}. Dostępne: {available}."
+
+#: validation.py
+#, python-brace-format
+msgid "Ensure this value is less than or equal to {max}."
+msgstr "Upewnij się, że ta wartość jest mniejsza lub równa {max}."
+
+#: validation.py
+msgid "Please select at least one product or check “All products”."
+msgstr "Wybierz co najmniej jeden produkt lub zaznacz „Wszystkie produkty”."
+
+#: validation.py
+msgid "Unknown product."
+msgstr "Nieznany produkt."
+
+#: validation.py
+msgid "Please choose a question of this event of type “Text” or “Number”."
+msgstr "Wybierz pytanie z tego wydarzenia typu „Tekst” lub „Liczba”."
+
+#: validation.py
+msgid "A question of type “Number” cannot store a prefix, suffix or leading zeros. Change the question type to “Text (one line)” or choose another question."
+msgstr "Pytanie typu „Liczba” nie może przechowywać prefiksu, sufiksu ani zer wiodących. Zmień typ pytania na „Tekst (jedna linia)” lub wybierz inne pytanie."
+
+#: validation.py
+#, python-brace-format
+msgid "The rule “{rule}” already stores its numbers in this question for some of the same products. A ticket can only have one answer per question, so every rule needs its own question – e.g. choose “Create a new hidden question automatically”."
+msgstr "Reguła „{rule}” zapisuje już numery w tym pytaniu dla części tych samych produktów. Bilet może mieć tylko jedną odpowiedź na pytanie, więc każda reguła potrzebuje własnego pytania – np. wybierz „Utwórz automatycznie nowe, ukryte pytanie”."
+
+#: views.py
+#, python-brace-format
+msgid "The question “{question}” is visible to customers. If they enter something themselves, no number will be assigned to their ticket. We recommend marking the question as hidden."
+msgstr "Pytanie „{question}” jest widoczne dla klientów. Jeśli klient sam coś wpisze, jego bilet nie dostanie numeru. Zalecamy oznaczenie pytania jako ukrytego."
+
+#: views.py
+#, python-brace-format
+msgid "The question “{question}” is not assigned to all selected products. The number will still be stored, but pretix only shows answers to assigned questions in some places."
+msgstr "Pytanie „{question}” nie jest przypisane do wszystkich wybranych produktów. Numer i tak zostanie zapisany, ale w niektórych miejscach pretix pokazuje tylko odpowiedzi na przypisane pytania."
+
+#: views.py
+#, python-brace-format
+msgid "A new hidden question “{question}” has been created to store the numbers."
+msgstr "Utworzono nowe ukryte pytanie „{question}”, w którym zapisywane będą numery."
+
+#: views.py
+msgid "Your changes have been saved."
+msgstr "Zmiany zostały zapisane."
+
+#: views.py
+msgid "We could not save your changes. See below for details."
+msgstr "Nie udało się zapisać zmian. Szczegóły poniżej."
+
+#: views.py
+msgid "The requested rule does not exist."
+msgstr "Wybrana reguła nie istnieje."
+
+#: views.py
+msgid "The rule has been deleted. Numbers that have already been assigned are kept."
+msgstr "Reguła została usunięta. Nadane już numery pozostają bez zmian."
+
+#: views.py
+msgid "All matching tickets already have a number."
+msgstr "Wszystkie pasujące bilety mają już numer."
+
+#: views.py
+#, python-format
+msgid "%(count)d number has been assigned."
+msgid_plural "%(count)d numbers have been assigned."
+msgstr[0] "Nadano %(count)d numer."
+msgstr[1] "Nadano %(count)d numery."
+msgstr[2] "Nadano %(count)d numerów."
+
+#: views.py
+msgid "All rules"
+msgstr "Wszystkie reguły"
+
+#: views.py
+msgid "Groups"
+msgstr "Grupy"
+
+#: views.py
+msgid "Incomplete – someone is still missing"
+msgstr "Niekompletne – ktoś jeszcze nie wszedł"
+
+#: views.py
+msgid "All"
+msgstr "Wszystkie"
+
+#: views.py
+msgid "Complete"
+msgstr "Kompletne"
+
+#: views.py
+msgid "Not arrived"
+msgstr "Nikt nie dotarł"
+
+#: views.py
+msgid "Only tickets with add-ons"
+msgstr "Tylko bilety z dodatkami"
+
+#: views.py
+msgid "Search"
+msgstr "Szukaj"
+
+#: views.py
+msgid "Order code, name or number"
+msgstr "Kod zamówienia, nazwisko lub numer"
