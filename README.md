@@ -180,6 +180,9 @@ make build
 make clean
 ```
 
+Releasing: bump `__version__` in `pretix_sequential_ids/__init__.py`, then publish a GitHub
+release with the tag `v<version>`. The release workflow builds the package and uploads it to PyPI.
+
 ## License
 
 Apache License 2.0
