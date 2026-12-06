@@ -12,7 +12,18 @@ authors = [
 maintainers = [
     { name = "Leny1337" },
 ]
-keywords = ["pretix"]
+keywords = ["pretix", "ticketing", "check-in", "numbering"]
+classifiers = [
+    "Development Status :: 5 - Production/Stable",
+    "Environment :: Web Environment",
+    "Framework :: Django",
+    "Intended Audience :: Other Audience",
+    "Programming Language :: Python :: 3",
+    "Programming Language :: Python :: 3 :: Only",
+    "Programming Language :: Python :: 3.11",
+    "Programming Language :: Python :: 3.12",
+    "Programming Language :: Python :: 3.13",
+]
 dependencies = []
 
 [project.urls]

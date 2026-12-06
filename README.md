@@ -1,42 +1,49 @@
 # pretix-sequential-ids
 
+[![PyPI](https://img.shields.io/pypi/v/pretix-sequential-ids)](https://pypi.org/project/pretix-sequential-ids/)
+[![Python](https://img.shields.io/badge/python-3.11%2B-blue)](https://pypi.org/project/pretix-sequential-ids/)
+[![pretix](https://img.shields.io/badge/pretix-%E2%89%A5%202025.1-3b1c4a)](https://pretix.eu)
+[![License](https://img.shields.io/github/license/Leny1337/pretix_sequential_ids)](https://github.com/Leny1337/pretix_sequential_ids/blob/main/LICENSE)
 [![Tests](https://github.com/Leny1337/pretix_sequential_ids/actions/workflows/tests.yml/badge.svg)](https://github.com/Leny1337/pretix_sequential_ids/actions/workflows/tests.yml)
 [![Code Style](https://github.com/Leny1337/pretix_sequential_ids/actions/workflows/style.yml/badge.svg)](https://github.com/Leny1337/pretix_sequential_ids/actions/workflows/style.yml)
 
-A [pretix](https://pretix.eu) plugin that gives every ticket a consecutive, human-readable
-number – start numbers, car or table numbers, membership numbers, … – such as `A-001`,
-`2026/0042` or `VIP-7`.
+**Consecutive, human-readable ticket numbers for [pretix](https://pretix.eu)** – start numbers,
+car or table numbers, membership numbers, raffle tickets.
 
-The number is stored as the answer to a (hidden) question. That means it automatically shows up
-everywhere pretix shows answers: order details, order exports, the check-in app, the REST API –
-and it can be printed on tickets and badges and used in emails.
+| Rule | Numbers |
+|---|---|
+| prefix `A-`, 3 digits | `A-001`, `A-002`, `A-003`, … |
+| prefix `{year}/`, 4 digits | `2026/0001`, `2026/0002`, … (new counter every year) |
+| prefix `CAR-` for the main ticket, `U-` for everyone | `CAR-001` + `U-001`, passenger add-on `U-002` |
+
+The number is stored as the answer to a hidden question, so it shows up everywhere pretix shows
+answers – order details, exports, the check-in app, the REST API – and can be printed on tickets
+and badges and used in emails.
 
 ## Features
 
-- Rules are configured in the event settings with a form – no IDs or JSON needed.
-- Prefix and suffix, minimum number of digits (`007`), first number, live preview.
-- Placeholders `{year}`, `{yy}`, `{month}` in prefix/suffix, e.g. `/{year}` starts a new
-  counter every year.
-- Assign the number when the order is **paid**, when it is **placed**, or at the **first
-  successful entry scan**.
-- All products the question is assigned to, or only selected products.
-- Event series: optional separate counter for every date.
-- The question can be created automatically (hidden, text).
-- Numbers for tickets that already exist (button, runs as a background task).
-- Positions added to an order later are numbered, too.
-- Email placeholders `{sequential_numbers}` (order) and `{sequential_number}` (attendee).
-- Numbers on tickets and badges (PDF editor), see below.
-- Warning on the rule list when a number has been given to more than one ticket (manual edits).
-- REST API for the rules.
-- Rules are copied when an event is cloned.
-- Every assigned number and every rule change is recorded in the log.
-- Export “Sequential numbers (e.g. for a raffle)” – one line per number, filtered to people
-  who have been scanned in or are currently present.
-- “Group presence” page under *Check-in*: every main ticket with its add-ons (e.g. a car with
-  driver and passengers) and who of them has not been scanned yet.
-- English and Polish interface.
+**Numbering**
+- Rules are set up with a form in the event settings, with a live preview of the format.
+- Prefix, suffix, minimum number of digits, first number; `{year}`, `{yy}`, `{month}` placeholders.
+- Assigned when the order is **paid**, when it is **placed**, or at the **first entry scan**.
+- All products or selected products; optional separate counter for every date of a series.
+- Numbers existing tickets with one click (background task); add-ons and positions added later
+  are numbered, too.
+- Safe under load: tickets paid at the same moment never get the same number.
 
-## Installation
+**Check-in and raffles**
+- *Group presence* page: every main ticket with its add-ons (e.g. a car with driver and
+  passengers) and who of them has not been scanned yet.
+- Export *Sequential numbers (e.g. for a raffle)*: one line per number, filtered to people who
+  have been scanned in or are currently present.
+
+**Everywhere else**
+- PDF tickets and badges, email placeholders `{sequential_number}` / `{sequential_numbers}`.
+- REST API for the rules, warning about duplicate numbers, rules copied with cloned events,
+  every number and rule change in the log.
+- English, German (formal and informal) and Polish.
+
+## Quick start
 
 ```sh
 pip install pretix-sequential-ids
@@ -44,85 +51,70 @@ python -m pretix migrate
 python -m pretix rebuild
 ```
 
-To install the latest development version directly from GitHub, use
-`pip install git+https://github.com/Leny1337/pretix_sequential_ids.git` instead.
-
-Then enable the plugin in *Event → Settings → Plugins*.
-
-## Setup
-
-1. Go to *Event → Settings → Sequential numbers* and click **Add a numbering rule**.
-2. Pick a name, the format and when the number should be assigned. The preview shows what the
-   numbers will look like.
-3. Keep “Create a new hidden question automatically” or pick an existing question of type
-   *Text* (or *Number*, if you use no prefix, suffix or padding).
+1. Enable the plugin in *Event → Settings → Plugins*.
+2. Go to *Event → Settings → Sequential numbers* → **Add a numbering rule**.
+3. Choose a name, the format and when the number is assigned. Keep *Create a new hidden question
+   automatically* or pick an existing question of type *Text* (or *Number*, without prefix,
+   suffix or padding).
 4. Save. If you already have orders, click **Number existing tickets now**.
+
+The development version can be installed with
+`pip install git+https://github.com/Leny1337/pretix_sequential_ids.git`.
 
 ## How numbers are calculated
 
-- The next number is the highest existing answer to the question that has *exactly* the rule's
-  format (`prefix + digits + suffix`), plus one – or the first number if there is none yet.
-  Numbers you correct by hand in the order details are therefore taken into account, and several
-  rules can share one question with different prefixes.
-- A ticket that already has a non-empty answer is never renumbered.
-- Numbers of canceled tickets are not reused.
-- Assignments are serialised with a row lock on the question (PostgreSQL), so tickets that are
-  paid at the same moment never get the same number.
+- The next number is the highest existing answer in *exactly* the rule's format
+  (`prefix + digits + suffix`) plus one, or the first number if there is none yet. Numbers
+  corrected by hand are taken into account, and several rules can share a question with
+  different prefixes.
+- A ticket that already has a number is never renumbered; numbers of canceled tickets are not
+  reused.
+- Assignments are serialised with a row lock (PostgreSQL), so parallel payments never produce
+  the same number.
 - Errors in the plugin are logged and never block a payment, an order or a check-in.
 
-Hidden questions are not shown to customers. To tell customers their number, use the email
-placeholders or print it on the ticket.
+Hidden questions are not shown to customers – use the email placeholders or print the number on
+the ticket.
 
 ## Example: numbers at the gate and a raffle
 
-Goal: every car and every person gets a number only when they actually arrive, and the people
-who are present take part in a raffle.
+Every car and every person gets a number only when they arrive, and everyone present takes part
+in a raffle.
 
-1. Products: “Car ticket” (driver) with an add-on product “Extra passenger”.
-2. Rule **Car**: prefix `CAR-`, 3 digits, *at the first successful entry scan*, only the
-   product “Car ticket”, new question.
+1. Products: *Car ticket* (driver) with the add-on *Extra passenger*.
+2. Rule **Car**: prefix `CAR-`, 3 digits, *at the first successful entry scan*, product
+   *Car ticket*, new question.
 3. Rule **Attendee**: prefix `U-`, 3 digits, *at the first successful entry scan*, products
-   “Car ticket” and “Extra passenger”, new question. Every rule needs its own question, add-ons
-   get their own number.
-4. At the gate scan the car ticket **and** every passenger ticket. Numbers are assigned in scan
-   order (with offline scanners: in the order the scans are uploaded).
-5. *Check-in → Group presence* (filter “Incomplete”) shows cars whose driver has been scanned
-   while a passenger has not.
-6. For the raffle: *Orders → Export → Sequential numbers (e.g. for a raffle)*, rule “Attendee”,
-   status “Scanned in at least once” or “Currently present”. Excel/CSV with one line per
-   number and name.
+   *Car ticket* and *Extra passenger*, new question. Every rule needs its own question.
+4. At the gate, scan the car ticket **and** every passenger ticket. Numbers follow the scan
+   order (offline scanners: the upload order).
+5. *Check-in → Group presence* (filter *Incomplete*) shows groups where somebody is still
+   missing – a passenger who has not arrived, or a passenger who came before the driver.
+6. Raffle: *Orders → Export → Sequential numbers*, rule *Attendee*, status *Scanned in at least
+   once* or *Currently present*.
 
 ## Numbers on tickets and badges
 
-In the PDF layout editor (tickets, and badges with the *Badges* plugin) two kinds of text fields
-are available:
+The PDF layout editor (tickets, and badges with the *Badges* plugin) offers two kinds of text
+fields:
 
-| Text field | Shows | Example (car ticket / passenger add-on) |
+| Text field | Shows | Car ticket / passenger add-on |
 |---|---|---|
-| *Sequential number* | all numbers of this ticket, separated by commas | `CAR-001, U-001` / `U-002` |
-| *Question: <name of the question>* | the number of one rule. Add-ons without an own answer show the number of their main ticket | “Question: Car”: `CAR-001` / `CAR-001` |
+| *Sequential number* | all numbers of the ticket | `CAR-001, U-001` / `U-002` |
+| *Question: &lt;question&gt;* | the number of one rule; add-ons fall back to their main ticket | *Question: Car*: `CAR-001` / `CAR-001` |
 
-So a passenger's badge can show both their own attendee number and the number of the car they
-belong to.
+So a passenger's badge can show their own number and the number of their car.
 
-### Printing the number at the gate
-
-With rules that assign the number at check-in, the badge can be printed right away:
-
-1. Add one of the text fields above to the badge layout.
-2. In pretixSCAN enable badge printing after a successful check-in.
-
-The check-in response that pretixSCAN uses for printing already contains the number assigned by
-that scan (*Sequential number* field). This only works while the scanner is **online** – in
-offline mode the number is assigned later, when the scan is uploaded. pretix has no way for
-plugins to show a custom message on the scanner itself; to remind staff to scan all passengers,
-set a *check-in text* on the main product.
+**Printing at the gate:** with check-in rules, add a text field to the badge layout and enable
+badge printing in pretixSCAN. The check-in response already contains the number assigned by that
+scan. This only works while the scanner is **online** – offline, the number is assigned when the
+scan is uploaded. To remind staff to scan all passengers, set a *check-in text* on the main
+product.
 
 ## Duplicate numbers
 
-The plugin itself never assigns a number twice. If two tickets end up with the same number
-because an answer has been edited by hand, the rule list shows a warning with links to the
-affected orders.
+The plugin never assigns a number twice. If two tickets end up with the same number because an
+answer was edited by hand, the rule list shows a warning with links to the affected orders.
 
 ## REST API
 
@@ -139,32 +131,25 @@ settings.
 
 Fields: `name`, `active`, `trigger` (`order_paid`, `order_placed`, `checkin`), `question` (ID),
 `all_products`, `limit_products` (IDs), `prefix`, `suffix`, `zero_pad`, `start_from`,
-`per_subevent`, read-only `next_number`. The assigned numbers themselves are answers to the
-question and are part of pretix' order API.
+`per_subevent`, read-only `next_number`. The numbers themselves are question answers in pretix'
+order API.
 
 ## Development
 
-Requirements: Python 3.11+, GNU gettext (`msgfmt`) and, optionally, [uv](https://docs.astral.sh/uv/).
+Requires Python 3.11+, GNU gettext and, optionally, [uv](https://docs.astral.sh/uv/).
 
 ```sh
-make dev       # creates .venv and installs the plugin with its dev dependencies
-               # (uses uv if installed, otherwise python -m venv + pip >= 25.1)
-make test      # compiles translations and runs the tests
-make lint      # black, isort, flake8 – same checks as in CI
+make dev         # .venv with the plugin and dev dependencies (uv, or venv + pip >= 25.1)
+make test        # compiles translations and runs the tests
+make lint        # black, isort, flake8 – same checks as in CI
 make format
+make localegen   # update translation files after changing strings
+make build       # build the package
 ```
 
-All targets use `.venv` automatically; if you develop inside an existing pretix virtualenv,
-install the plugin there with `pip install -e . --group dev` and run the same `make` targets
-with that environment activated (and no `.venv` in the project directory).
+Inside an existing pretix virtualenv, use `pip install -e . --group dev` instead of `make dev`.
 
-Update the translation files after changing strings:
-
-```sh
-make localegen
-```
-
-Run the tests against PostgreSQL (includes a test with parallel assignments), e.g. with Docker:
+Tests against PostgreSQL (including parallel assignments):
 
 ```sh
 docker run --rm -d --name pretix-pg -p 5432:5432 \
@@ -173,16 +158,9 @@ PRETIX_CONFIG_FILE=tests/ci_postgres.cfg make test
 docker stop pretix-pg
 ```
 
-Build the package (translations are compiled automatically) and remove build artifacts:
-
-```sh
-make build
-make clean
-```
-
-Releasing: bump `__version__` in `pretix_sequential_ids/__init__.py`, then publish a GitHub
-release with the tag `v<version>`. The release workflow builds the package and uploads it to PyPI.
+**Releasing:** bump `__version__` in `pretix_sequential_ids/__init__.py` and publish a GitHub
+release tagged `v<version>` – the release workflow uploads it to PyPI.
 
 ## License
 
-Apache License 2.0
+[Apache License 2.0](https://github.com/Leny1337/pretix_sequential_ids/blob/main/LICENSE)
