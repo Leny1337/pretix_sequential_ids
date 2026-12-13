@@ -320,3 +320,48 @@ def test_car_and_attendee_numbers_with_addon(event, item, other_item, make_order
         assert not QuestionAnswer.objects.filter(
             orderposition=addon, question=car_q
         ).exists()
+
+
+@pytest.mark.django_db
+def test_cloned_product_joins_limited_rules(event, item, other_item, question):
+    from pretix.base.signals import item_copy_data
+
+    with scopes_disabled():
+        rule = SequenceRule.objects.create(
+            event=event, name="Cars", question=question, all_products=False
+        )
+        rule.limit_products.add(item)
+        clone = event.items.create(name="Car ticket (copy)", default_price=10)
+        item_copy_data.send(sender=event, source=item, target=clone)
+        item_copy_data.send(sender=event, source=other_item, target=other_item)
+        assert set(rule.limit_products.all()) == {item, clone}
+
+
+@pytest.mark.django_db
+def test_shredder_removes_numbers_from_log(
+    event, item, question, make_order, make_rule
+):
+    import json
+    from pretix.base.signals import register_data_shredders
+
+    from pretix_sequential_ids.shredder import SequentialNumbersShredder
+
+    with scopes_disabled():
+        assert SequentialNumbersShredder in [
+            r for _, r in register_data_shredders.send(event)
+        ]
+        make_rule()
+        o = make_order(item)
+        pay(o)
+        shredder = SequentialNumbersShredder(event)
+        name, ctype, content = list(shredder.generate_files())[0]
+        exported = json.loads(content)
+        assert exported[0]["order"] == o.code
+        assert exported[0]["value"] == "A-001"
+
+        shredder.shred_data()
+        le = event.logentry_set.get(action_type="pretix_sequential_ids.assigned")
+        assert le.shredded
+        assert le.parsed_data["value"] == "█"
+        assert "A-001" not in str(le.display())
+        assert list(shredder.generate_files())[0][2] == "[]"

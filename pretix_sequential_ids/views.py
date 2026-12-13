@@ -222,7 +222,7 @@ class BackfillView(RuleMixin, AsyncAction, View):
         rule_ids = None
         if "rule" in request.POST:
             rule_ids = [int(r) for r in request.POST.getlist("rule") if r.isdigit()]
-        return self.do(self.request.event.pk, rule_ids=rule_ids)
+        return self.do(self.request.event.pk, rule_ids=rule_ids, user=request.user.pk)
 
 
 class PresenceFilterForm(forms.Form):

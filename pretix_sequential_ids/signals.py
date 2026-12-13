@@ -6,11 +6,13 @@ from pretix.base.models import Checkin, Order
 from pretix.base.signals import (
     checkin_created,
     event_copy_data,
+    item_copy_data,
     layout_text_variables,
     order_changed,
     order_paid,
     order_placed,
     register_data_exporters,
+    register_data_shredders,
     register_text_placeholders,
 )
 from pretix.control.signals import nav_event, nav_event_settings
@@ -18,6 +20,7 @@ from pretix.control.signals import nav_event, nav_event_settings
 from .models import SequenceRule
 from .numbering import (
     LOG_ACTION,
+    LOG_BACKFILL,
     active_rules,
     handle_order_event,
     numbers_for,
@@ -53,6 +56,9 @@ try:
             ),
             "pretix_sequential_ids.rule.deleted": _(
                 "A sequential number rule has been deleted."
+            ),
+            LOG_BACKFILL: _(
+                "Existing tickets have been numbered ({assigned} numbers assigned)."
             ),
         }
     )
@@ -216,3 +222,16 @@ def copy_rules(sender, other, item_map, question_map, **kwargs):
         rule.save()
         rule.limit_products.set(products)
         logger.debug("Copied sequential number rule %s -> %s", old_pk, rule.pk)
+
+
+@receiver(item_copy_data, dispatch_uid="pretix_sequential_ids_item_copy")
+def copy_item_to_rules(sender, source, target, **kwargs):
+    for rule in SequenceRule.objects.filter(event=target.event, limit_products=source):
+        rule.limit_products.add(target)
+
+
+@receiver(register_data_shredders, dispatch_uid="pretix_sequential_ids_shredder")
+def register_shredder(sender, **kwargs):
+    from .shredder import SequentialNumbersShredder
+
+    return SequentialNumbersShredder

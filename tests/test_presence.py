@@ -8,7 +8,7 @@ from pretix.base.signals import checkin_created
 from pretix_sequential_ids.exporters import SequentialNumbersExporter
 from pretix_sequential_ids.models import SequenceRule
 
-PRESENCE_URL = "/control/event/org/rally/checkin/groups/"
+PRESENCE_URL = "/control/event/org/rally/sequential-numbers/groups/"
 
 
 @pytest.fixture

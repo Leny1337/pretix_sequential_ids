@@ -9,6 +9,7 @@ from .models import SequenceRule
 logger = logging.getLogger(__name__)
 
 LOG_ACTION = "pretix_sequential_ids.assigned"
+LOG_BACKFILL = "pretix_sequential_ids.backfill"
 
 
 def natural_key(value):
@@ -239,3 +240,12 @@ def find_duplicates(question):
     ):
         result.setdefault(qa.value, []).append(qa.orderposition)
     return sorted(result.items(), key=lambda kv: natural_key(kv[0]))
+
+
+def log_backfill(event, assigned, rule_ids=None, user=None, auth=None):
+    event.log_action(
+        LOG_BACKFILL,
+        data={"assigned": assigned, "rules": rule_ids},
+        user=user,
+        auth=auth,
+    )

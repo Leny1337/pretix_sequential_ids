@@ -3,13 +3,12 @@
 # This file is distributed under the same license as the PACKAGE package.
 # FIRST AUTHOR <EMAIL@ADDRESS>, YEAR.
 #
-#, fuzzy
 msgid ""
 msgstr ""
 "Project-Id-Version: pretix-sequential-ids\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-02 15:20+0000\n"
-"PO-Revision-Date: 2026-12-02 12:00+0100\n"
+"POT-Creation-Date: 2026-12-13 04:40+0000\n"
+"PO-Revision-Date: 2026-12-13 12:00+0100\n"
 "Last-Translator: Leny1337\n"
 "Language-Team: German (informal)\n"
 "Language: de_Informal\n"
@@ -83,7 +82,8 @@ msgstr "Regel"
 msgid "Number"
 msgstr "Nummer"
 
-#: exporters.py models.py templates/pretix_sequential_ids/index.html templates/pretix_sequential_ids/presence.html
+#: exporters.py models.py templates/pretix_sequential_ids/index.html
+#: templates/pretix_sequential_ids/presence.html
 msgid "Name"
 msgstr "Name"
 
@@ -224,6 +224,14 @@ msgstr "unvollständig"
 msgid "not arrived"
 msgstr "nicht angekommen"
 
+#: shredder.py
+msgid "Sequential numbers in the order log"
+msgstr "Fortlaufende Nummern im Bestellprotokoll"
+
+#: shredder.py
+msgid "Removes the assigned numbers from the order log. The numbers themselves are answers to questions and are removed together with all other question answers."
+msgstr "Entfernt die vergebenen Nummern aus dem Bestellprotokoll. Die Nummern selbst sind Antworten auf Fragen und werden zusammen mit allen anderen Antworten auf Fragen entfernt."
+
 #: signals.py
 #, python-brace-format
 msgid "Number {value} has been assigned to position #{positionid} (rule “{rule_name}”)."
@@ -240,6 +248,11 @@ msgstr "Eine Nummerierungsregel wurde geändert."
 #: signals.py
 msgid "A sequential number rule has been deleted."
 msgstr "Eine Nummerierungsregel wurde gelöscht."
+
+#: signals.py
+#, python-brace-format
+msgid "Existing tickets have been numbered ({assigned} numbers assigned)."
+msgstr "Bestehende Tickets wurden nummeriert ({assigned} Nummern vergeben)."
 
 #: signals.py templates/pretix_sequential_ids/presence.html
 msgid "Group presence"
@@ -263,11 +276,13 @@ msgstr "Willst du die Regel <strong>%(name)s</strong> wirklich löschen?"
 msgid "Numbers that have already been assigned are kept as answers to the question <strong>%(question)s</strong>. No new numbers will be assigned."
 msgstr "Bereits vergebene Nummern bleiben als Antworten auf die Frage <strong>%(question)s</strong> erhalten. Es werden keine neuen Nummern mehr vergeben."
 
-#: templates/pretix_sequential_ids/delete.html templates/pretix_sequential_ids/edit.html
+#: templates/pretix_sequential_ids/delete.html
+#: templates/pretix_sequential_ids/edit.html
 msgid "Cancel"
 msgstr "Abbrechen"
 
-#: templates/pretix_sequential_ids/delete.html templates/pretix_sequential_ids/index.html
+#: templates/pretix_sequential_ids/delete.html
+#: templates/pretix_sequential_ids/index.html
 msgid "Delete"
 msgstr "Löschen"
 
@@ -280,7 +295,8 @@ msgstr "Nummerierungsregel"
 msgid "Numbering rule: %(name)s"
 msgstr "Nummerierungsregel: %(name)s"
 
-#: templates/pretix_sequential_ids/edit.html templates/pretix_sequential_ids/index.html
+#: templates/pretix_sequential_ids/edit.html
+#: templates/pretix_sequential_ids/index.html
 msgid "Add a numbering rule"
 msgstr "Nummerierungsregel hinzufügen"
 

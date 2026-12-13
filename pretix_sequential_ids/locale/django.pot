@@ -8,7 +8,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: PACKAGE VERSION\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-02 15:20+0000\n"
+"POT-Creation-Date: 2026-12-13 04:40+0000\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language-Team: LANGUAGE <LL@li.org>\n"
@@ -225,6 +225,14 @@ msgstr ""
 msgid "not arrived"
 msgstr ""
 
+#: shredder.py
+msgid "Sequential numbers in the order log"
+msgstr ""
+
+#: shredder.py
+msgid "Removes the assigned numbers from the order log. The numbers themselves are answers to questions and are removed together with all other question answers."
+msgstr ""
+
 #: signals.py
 #, python-brace-format
 msgid "Number {value} has been assigned to position #{positionid} (rule “{rule_name}”)."
@@ -240,6 +248,11 @@ msgstr ""
 
 #: signals.py
 msgid "A sequential number rule has been deleted."
+msgstr ""
+
+#: signals.py
+#, python-brace-format
+msgid "Existing tickets have been numbered ({assigned} numbers assigned)."
 msgstr ""
 
 #: signals.py templates/pretix_sequential_ids/presence.html

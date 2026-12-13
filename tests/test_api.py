@@ -97,6 +97,9 @@ def test_backfill_and_duplicates(api, event, item, question, make_order, make_ru
     r = api("post", f"{API}backfill/")
     assert r.status_code == 200
     assert r.json() == {"assigned": 3}
+    with scopes_disabled():
+        log = event.logentry_set.get(action_type="pretix_sequential_ids.backfill")
+        assert log.api_token is not None
 
     with scopes_disabled():
         QuestionAnswer.objects.filter(orderposition__order=orders[2]).update(

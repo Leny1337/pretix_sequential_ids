@@ -7,7 +7,7 @@ from rest_framework.exceptions import NotFound
 from rest_framework.response import Response
 
 from .models import SequenceRule
-from .numbering import backfill, find_duplicates, next_number
+from .numbering import backfill, find_duplicates, log_backfill, next_number
 from .validation import rule_errors
 
 
@@ -122,20 +122,25 @@ class SequenceRuleViewSet(viewsets.ModelViewSet):
         )
         instance.delete()
 
+    def _backfill(self, rule_ids=None):
+        assigned = backfill(self.request.event, rule_ids=rule_ids)
+        log_backfill(
+            self.request.event,
+            assigned,
+            rule_ids,
+            user=self.request.user,
+            auth=self.request.auth,
+        )
+        return Response({"assigned": assigned}, status=status.HTTP_200_OK)
+
     @action(detail=False, methods=["post"], url_path="backfill")
     def backfill_all(self, request, **kwargs):
         self.get_queryset()  # plugin check
-        return Response(
-            {"assigned": backfill(request.event)}, status=status.HTTP_200_OK
-        )
+        return self._backfill()
 
     @action(detail=True, methods=["post"], url_path="backfill")
     def backfill_rule(self, request, **kwargs):
-        rule = self.get_object()
-        return Response(
-            {"assigned": backfill(request.event, rule_ids=[rule.pk])},
-            status=status.HTTP_200_OK,
-        )
+        return self._backfill([self.get_object().pk])
 
     @action(detail=True, methods=["get"])
     def duplicates(self, request, **kwargs):

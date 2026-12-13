@@ -15,7 +15,7 @@ urlpatterns = [
     path(BASE + "<int:rule>/delete", views.RuleDeleteView.as_view(), name="delete"),
     path(BASE + "backfill", views.BackfillView.as_view(), name="backfill"),
     path(
-        "control/event/<str:organizer>/<str:event>/checkin/groups/",
+        "control/event/<str:organizer>/<str:event>/sequential-numbers/groups/",
         views.GroupPresenceView.as_view(),
         name="presence",
     ),

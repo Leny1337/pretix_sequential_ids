@@ -39,8 +39,9 @@ and badges and used in emails.
 
 **Everywhere else**
 - PDF tickets and badges, email placeholders `{sequential_number}` / `{sequential_numbers}`.
-- REST API for the rules, warning about duplicate numbers, rules copied with cloned events,
-  every number and rule change in the log.
+- REST API for the rules, warning about duplicate numbers, rules copied with cloned events and
+  products, every number and rule change in the log.
+- Data shredder that removes the numbers from the order log.
 - English, German (formal and informal) and Polish.
 
 ## Quick start
@@ -160,6 +161,10 @@ docker stop pretix-pg
 
 **Releasing:** bump `__version__` in `pretix_sequential_ids/__init__.py` and publish a GitHub
 release tagged `v<version>` – the release workflow uploads it to PyPI.
+
+## Security
+
+Please report vulnerabilities privately, see [SECURITY.md](https://github.com/Leny1337/pretix_sequential_ids/blob/main/SECURITY.md).
 
 ## License
 

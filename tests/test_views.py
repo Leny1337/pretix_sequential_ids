@@ -181,6 +181,9 @@ def test_backfill_view(client_admin, event, item, question, make_order, make_rul
     assert "1 number has been assigned" in r.content.decode()
     with scopes_disabled():
         assert QuestionAnswer.objects.get(orderposition__order=o).answer == "A-001"
+        log = event.logentry_set.get(action_type="pretix_sequential_ids.backfill")
+        assert log.user.email == "admin@example.org"
+        assert "1 numbers assigned" in str(log.display())
 
 
 @pytest.mark.django_db
